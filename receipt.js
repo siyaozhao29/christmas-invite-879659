@@ -360,6 +360,12 @@ async function deleteReceipt(entry) {
     receipts = receipts.filter((item) => item.id !== entry.id);
     writeCache(receipts);
     render();
+    dom.lastUpdated.textContent = `刚刚同步 · ${formatNow()}`;
+    statusMessage(
+      receipts.length
+        ? `已连接。共收到 ${receipts.length} 张回执。`
+        : '已连接。还没有回执。'
+    );
     toast('这张回执已经删除了。');
   } catch {
     toast('没能删掉，可能是网络慢了一点。稍后再试。');
