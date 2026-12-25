@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07150f">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="给 mirabelle 的圣诞夜小门与元旦邀请。">
+  <title>六扇小门 · 给 mirabelle 的圣诞夜</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#doors">跳到六扇小门</a>
+
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="回到圣诞夜的开头">
+      <span class="brand__star" aria-hidden="true">✦</span>
+      <span class="brand__name">for mirabelle</span>
+    </a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放背景音乐：My Love Mine All Mine">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="musicLabel">听音乐</span>
+    </button>
+  </header>
+
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <p class="hero__kicker">
+            <span>2026</span>
+            <span class="tiny-rule" aria-hidden="true"></span>
+            <span>圣诞夜 · 给 mirabelle</span>
+          </p>
+          <h1 id="heroTitle">今晚的雪，<br>和<span class="hero__accent">六扇小门</span>。</h1>
+          <p class="hero__sub">雪是我加的，门要你亲自推。<br>里面藏了一点圣诞，和一句想在元旦问你的话。</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="#doors">去敲第一扇门 <span aria-hidden="true">↓</span></a>
+            <a class="quiet-link" href="#invite">或者，直接看最后的邀请 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <button class="hero-door" id="heroDoor" type="button" aria-label="推开 25 号门，开始今晚">
+            <span class="hero-door__halo" aria-hidden="true"></span>
+            <span class="hero-door__arch" aria-hidden="true">
+              <span class="hero-door__light">
+                <span class="hero-door__inner-star">✦</span>
+              </span>
+              <span class="hero-door__leaf">
+                <span class="hero-door__inset">
+                  <span class="hero-door__kicker">A LITTLE DOOR</span>
+                  <span class="hero-door__wreath">
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+                      <circle cx="80" cy="80" r="57" fill="none" stroke="#d4b373" stroke-opacity=".28"/>
+                      <circle cx="80" cy="80" r="50" fill="none" stroke="#a6b986" stroke-width="1.4" opacity=".65"/>
+                      <circle cx="80" cy="80" r="50" fill="none" stroke="#416a49" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 11"/>
+                      <circle cx="80" cy="80" r="62" fill="none" stroke="#799465" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="15 11" opacity=".6"/>
+                      <g fill="#a9413c">
+                        <circle cx="44" cy="51" r="4.3"/><circle cx="116" cy="58" r="4"/><circle cx="129" cy="92" r="3.5"/>
+                        <circle cx="35" cy="89" r="3.8"/><circle cx="66" cy="30" r="3.2"/><circle cx="96" cy="33" r="3.6"/>
+                      </g>
+                      <path d="M80 122 C70 113 58 115 50 128 C62 134 74 132 80 122Z" fill="#9e3834"/>
+                      <path d="M80 122 C90 113 102 115 110 128 C98 134 86 132 80 122Z" fill="#9e3834"/>
+                      <path d="M80 122 L70 144 L79 138 L84 147 L90 136 L108 130Z" fill="#7b2928"/>
+                      <circle cx="80" cy="122" r="4.2" fill="#d4b373"/>
+                    </svg>
+                  </span>
+                  <span class="hero-door__day">25</span>
+                  <span class="hero-door__month">DECEMBER · 2026</span>
+                </span>
+                <span class="hero-door__knob"></span>
+              </span>
+            </span>
+            <span class="hero-door__steps" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="hero-door__hint">轻轻推一下</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero__foot wrap" aria-hidden="true">
+        <span class="hero__coords">31°N · 121°E</span>
+        <span class="hero__journey"><i></i>SNOW / DOORS / WISH / DINNER</span>
+        <span class="hero__year">MMXXVI</span>
+      </div>
+    </section>
+
+    <section class="chapter chapter--doors" id="doors" aria-labelledby="doorsTitle">
+      <div class="wrap">
+        <header class="chapter-head reveal">
+          <p class="eyebrow"><span>01</span><span class="eyebrow__line" aria-hidden="true"></span>六扇小门</p>
+          <h2 id="doorsTitle">随便先开哪一扇。</h2>
+          <p class="chapter-lede">每一扇后面只有一句话，不用按顺序。<br>都打开，树就会亮。</p>
+        </header>
+
+        <div class="advent-layout">
+          <div class="tree-stage reveal" id="treeStage">
+            <div class="tree-stage__halo" aria-hidden="true"></div>
+            <svg class="tree-svg" id="treeSvg" viewBox="0 0 440 560" role="img" aria-labelledby="treeTitle treeDesc">
+              <title id="treeTitle">一棵正在等你的圣诞树</title>
+              <desc id="treeDesc">每打开一扇小门，树上的灯就亮起一组。</desc>
+              <defs>
+                <radialGradient id="haloG" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#e3c47e" stop-opacity=".18"/>
+                  <stop offset="55%" stop-color="#e3c47e" stop-opacity=".05"/>
+                  <stop offset="100%" stop-color="#e3c47e" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="treeG1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c5c43"/>
+                  <stop offset="100%" stop-color="#123527"/>
+                </linearGradient>
+                <linearGradient id="treeG2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#224c39"/>
+                  <stop offset="100%" stop-color="#0e2c20"/>
+                </linearGradient>
+                <linearGradient id="treeG3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3e6b50"/>
+                  <stop offset="100%" stop-color="#1c4231"/>
+                </linearGradient>
+                <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff4c9"/>
+                  <stop offset="100%" stop-color="#d2a352"/>
+                </linearGradient>
+                <linearGradient id="potG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ddb56e"/>
+                  <stop offset="50%" stop-color="#9a6933"/>
+                  <stop offset="100%" stop-color="#6a4321"/>
+                </linearGradient>
+                <filter id="lightGlow" x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="9" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <ellipse class="tree-halo" cx="220" cy="286" rx="216" ry="252" fill="url(#haloG)"/>
+              <ellipse class="tree-ground" cx="220" cy="544" rx="130" ry="12" fill="#020b08" opacity=".65"/>
+              <path class="tree-trunk" d="M205 465 L235 465 L238 491 L202 491 Z" fill="#4b3024"/>
+
+              <g class="tree-branches">
+                <path class="tree-tier tree-tier--bottom" d="M220 246 C258 308 316 386 382 470 C344 455 292 443 220 470 C148 443 96 455 58 470 C124 386 182 308 220 246 Z" fill="url(#treeG1)"/>
+                <path class="tree-tier tree-tier--mid" d="M220 150 C252 209 288 254 326 295 C288 283 254 280 220 297 C186 280 152 283 114 295 C152 254 188 209 220 150 Z" fill="url(#treeG2)"/>
+                <path class="tree-tier tree-tier--top" d="M220 87 C245 132 265 162 286 193 C257 187 239 186 220 199 C201 186 183 187 154 193 C175 162 195 132 220 87 Z" fill="url(#treeG3)"/>
+              </g>
+
+              <g class="tree-lights" aria-hidden="true">
+                <g class="tree-set" data-set="1">
+                  <circle class="tree-light tree-light--gold" cx="206" cy="136" r="4.2"/>
+                  <circle class="tree-light tree-light--red" cx="236" cy="155" r="5"/>
+                  <circle class="tree-light tree-light--cream" cx="194" cy="176" r="3.6"/>
+                </g>
+                <g class="tree-set" data-set="2">
+                  <circle class="tree-light tree-light--cream" cx="212" cy="213" r="4.2"/>
+                  <circle class="tree-light tree-light--gold" cx="253" cy="241" r="4.6"/>
+                  <circle class="tree-light tree-light--red" cx="170" cy="239" r="5"/>
+                </g>
+                <g class="tree-set" data-set="3">
+                  <circle class="tree-light tree-light--gold" cx="207" cy="312" r="4.5"/>
+                  <circle class="tree-light tree-light--red" cx="270" cy="349" r="5"/>
+                  <circle class="tree-light tree-light--cream" cx="160" cy="349" r="3.8"/>
+                </g>
+                <g class="tree-set" data-set="4">
+                  <circle class="tree-light tree-light--cream" cx="267" cy="374" r="4.2"/>
+                  <circle class="tree-light tree-light--gold" cx="329" cy="412" r="4.8"/>
+                  <circle class="tree-light tree-light--red" cx="119" cy="409" r="5"/>
+                </g>
+                <g class="tree-set" data-set="5">
+                  <circle class="tree-light tree-light--red" cx="350" cy="450" r="5"/>
+                  <circle class="tree-light tree-light--gold" cx="173" cy="462" r="4.3"/>
+                  <circle class="tree-light tree-light--cream" cx="292" cy="455" r="4"/>
+                </g>
+                <g class="tree-set" data-set="6">
+                  <circle class="tree-light tree-light--gold" cx="217" cy="416" r="4.6"/>
+                  <circle class="tree-light tree-light--cream" cx="253" cy="440" r="3.9"/>
+                  <circle class="tree-light tree-light--red" cx="109" cy="446" r="4.7"/>
+                </g>
+              </g>
+
+              <g class="tree-star" id="treeStar" aria-hidden="true">
+                <path d="M220 23 L228 47 L254 48 L235 63 L242 89 L220 75 L198 89 L205 63 L186 48 L212 47 Z" fill="url(#starG)" filter="url(#starGlow)"/>
+              </g>
+
+              <path class="tree-pot-rim" d="M168 480 Q220 490 272 480 L272 494 Q220 506 168 494 Z" fill="url(#potG)"/>
+              <path class="tree-pot" d="M177 492 Q220 502 263 492 L249 546 L191 546 Z" fill="url(#potG)"/>
+              <path class="tree-pot-shine" d="M190 507 L186 537" fill="none" stroke="#f8dfaa" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+            </svg>
+            <p class="tree-progress"><span id="treeCount">0</span><span class="tree-progress__total"> / 6</span><span class="tree-progress__label" id="treeProgressLabel">盏小灯亮着</span></p>
+          </div>
+
+          <div class="doors-grid" role="group" aria-label="六扇小门">
+            <button class="door reveal" type="button" data-door="1" aria-expanded="false" aria-label="第 1 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">01</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 01</span>
+                  <span class="door-back__title">一只橘子</span>
+                  <span class="door-back__text">今晚的橘子，甜的那一半归你。</span>
+                </span>
+              </span>
+            </button>
+            <button class="door reveal" type="button" data-door="2" aria-expanded="false" aria-label="第 2 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">02</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 02</span>
+                  <span class="door-back__title">一只小猫</span>
+                  <span class="door-back__text">它今晚不巡街了，专门来陪你。</span>
+                </span>
+              </span>
+            </button>
+            <button class="door reveal" type="button" data-door="3" aria-expanded="false" aria-label="第 3 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">03</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 03</span>
+                  <span class="door-back__title">一首歌</span>
+                  <span class="door-back__text">上次那首，我还在听。你也是吗？</span>
+                </span>
+              </span>
+            </button>
+            <button class="door reveal" type="button" data-door="4" aria-expanded="false" aria-label="第 4 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">04</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 04</span>
+                  <span class="door-back__title">一小片海</span>
+                  <span class="door-back__text">今天只有这一小片。等元旦，带你去看大的。</span>
+                </span>
+              </span>
+            </button>
+            <button class="door reveal" type="button" data-door="5" aria-expanded="false" aria-label="第 5 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">05</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 05</span>
+                  <span class="door-back__title">一张纸条</span>
+                  <span class="door-back__text">最近要是觉得累，就先歇一会儿。不用每件事都做得很好。</span>
+                </span>
+              </span>
+            </button>
+            <button class="door reveal" type="button" data-door="6" aria-expanded="false" aria-label="第 6 扇门：打开看看">
+              <span class="door-inner">
+                <span class="door-face door-front" aria-hidden="true">
+                  <span class="door-front__kicker">DEC · 2026</span>
+                  <span class="door-front__number">06</span>
+                  <span class="door-front__ornament">✦</span>
+                  <span class="door-front__knob"></span>
+                </span>
+                <span class="door-face door-back" aria-hidden="true">
+                  <span class="door-back__no">NO. 06</span>
+                  <span class="door-back__title">一扇门</span>
+                  <span class="door-back__text">最里面那扇门，通向 1 月 1 日。</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doors-done" id="doorsDone" hidden>
+          <span class="doors-done__star" aria-hidden="true">✦</span>
+          <p id="doorsDoneText">门都开了，树也亮了。<br>还差一个愿望，去把树顶的星星点上。</p>
+          <a class="quiet-link quiet-link--gold" id="doorsDoneLink" href="#wish">去写一个愿望 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--wish" id="wish" aria-labelledby="wishTitle">
+      <div class="wrap">
+        <header class="chapter-head chapter-head--ink reveal">
+          <p class="eyebrow eyebrow--ink"><span>02</span><span class="eyebrow__line" aria-hidden="true"></span>一个愿望</p>
+          <h2 id="wishTitle">树顶那颗星，<br>想听你许一个愿。</h2>
+          <p class="chapter-lede">不用很大，也不用很认真。<br>想到什么，就写什么。</p>
+        </header>
+
+        <form class="wish-card reveal" id="wishForm" novalidate>
+          <div class="wish-card__top">
+            <span class="wish-card__kicker">MY CHRISTMAS WISH</span>
+            <span class="wish-card__stamp" aria-hidden="true"><span>25</span><small>DEC</small></span>
+          </div>
+          <label class="wish-card__label" for="wishInput">mirabelle 的愿望</label>
+          <textarea id="wishInput" name="wish" maxlength="120" rows="3" placeholder="我希望，新的一年……" aria-describedby="wishCount wishPrivacy"></textarea>
+          <div class="wish-card__bottom">
+            <span class="wish-card__count" id="wishCount" aria-live="polite">0 / 120</span>
+            <button class="btn btn--berry" id="wishSubmit" type="submit">把愿望挂上树 <span aria-hidden="true">↑</span></button>
+          </div>
+          <p class="wish-card__error" id="wishError" role="alert"></p>
+          <p class="wish-card__privacy" id="wishPrivacy">这句话会挂在树上；等你把回执递给我时，我也会看见。</p>
+        </form>
+
+        <div class="wish-done reveal" id="wishDone" hidden>
+          <span class="wish-done__star" aria-hidden="true">✦</span>
+          <p class="wish-done__title">挂好了，星星亮了。</p>
+          <p class="wish-done__quote" id="wishQuote"></p>
+          <p class="wish-done__note">等会儿把回执递给我时，这句也会一起带上。</p>
+          <div class="wish-done__actions">
+            <button class="quiet-link quiet-link--ink" id="wishEdit" type="button">改一下愿望</button>
+            <a class="quiet-link quiet-link--ink" href="#invite">去拆最后一封信 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <p class="wish-skip reveal"><a class="quiet-link quiet-link--ink" href="#invite">先不写，直接去看邀请 <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="chapter chapter--invite" id="invite" aria-labelledby="inviteTitle">
+      <div class="invite-bg-word" aria-hidden="true">01.01</div>
+      <div class="wrap" id="inviteStart">
+        <header class="chapter-head reveal">
+          <p class="eyebrow"><span>03</span><span class="eyebrow__line" aria-hidden="true"></span>元旦的邀请</p>
+          <h2 id="inviteTitle">1 月 1 日，<br>可以和我吃顿饭吗？</h2>
+          <p class="chapter-lede">不赶时间，也不用准备什么。<br>就一起吃顿饭，慢慢聊。</p>
+        </header>
+
+        <div class="invite-card reveal" id="inviteCard">
+          <div class="invite-card__top">
+            <span class="invite-card__label">INVITATION · NEW YEAR'S DAY</span>
+            <span class="invite-card__seal" aria-hidden="true">M</span>
+          </div>
+          <div class="invite-card__date">
+            <span class="invite-card__day">01</span>
+            <span class="invite-card__dot">·</span>
+            <span class="invite-card__day">01</span>
+            <span class="invite-card__year">2027</span>
+          </div>
+          <p class="invite-card__small">元旦 · 星期五</p>
+          <p class="invite-card__line">想把这顿饭，留给你。</p>
+
+          <div class="invite-actions" id="inviteActions">
+            <button class="btn btn--gold" id="acceptBtn" type="button">可以，一起去 <span aria-hidden="true">→</span></button>
+            <button class="btn btn--ghost" id="declineBtn" type="button">这次先不了</button>
+          </div>
+          <p class="invite-hint" id="inviteHint" aria-live="polite">点「可以」，下面的时间、想玩和想吃的都归你选。</p>
+          <button class="honest-decline" id="honestDecline" type="button">如果不想去，认真告诉我也可以 <span aria-hidden="true">→</span></button>
+          <p class="invite-error" id="inviteError" role="alert"></p>
+        </div>
+
+        <div class="invite-accepted" id="inviteAccepted" hidden>
+          <span class="invite-accepted__mark" aria-hidden="true">✦</span>
+          <p class="invite-accepted__title">那就说好了。</p>
+          <p>下面这些，都交给你来选。</p>
+          <a class="quiet-link quiet-link--gold" href="#plan">去挑一挑 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="wrap declined" id="declinedResult" hidden>
+        <p class="eyebrow"><span>04</span><span class="eyebrow__line" aria-hidden="true"></span>认真说的话</p>
+        <h2>没关系。</h2>
+        <p class="declined__copy">谢谢你认真告诉我，没有让我一直猜。<br>元旦快乐，mirabelle。</p>
+        <button class="quiet-link quiet-link--gold" id="changeMind" type="button">改主意了？再回答一次 <span aria-hidden="true">→</span></button>
+      </div>
+
+      <dialog class="mini-dialog" id="declineDialog" aria-labelledby="declineDialogTitle">
+        <span class="mini-dialog__star" aria-hidden="true">✦</span>
+        <h3 id="declineDialogTitle">真的这次先不来吗？</h3>
+        <p>我会认真收到你的回答。想再考虑一下，也完全没关系。</p>
+        <div class="mini-dialog__actions">
+          <button class="btn btn--plain" id="declineDialogCancel" type="button">我再想想</button>
+          <button class="btn btn--berry" id="declineDialogConfirm" type="button">嗯，这次先不去</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="chapter chapter--plan" id="plan" aria-labelledby="planTitle" hidden>
+      <div class="wrap" id="planStart">
+        <header class="chapter-head chapter-head--ink reveal">
+          <p class="eyebrow eyebrow--ink"><span>04</span><span class="eyebrow__line" aria-hidden="true"></span>这顿饭，听你的</p>
+          <h2 id="planTitle">剩下的，<br>交给你来点。</h2>
+          <p class="chapter-lede">时间是 1 月 1 日，已经定好了。<br>其他想怎么过，都听你的。</p>
+          <button class="text-button" id="changeAnswer" type="button">想改一下回答？回到邀请</button>
+        </header>
+
+        <div class="plan-layout">
+          <aside class="plan-ticket reveal" aria-hidden="true">
+            <p class="plan-ticket__top">ONE DAY IN JANUARY</p>
+            <p class="plan-ticket__year">2027</p>
+            <p class="plan-ticket__big">01<span>·</span>01</p>
+            <p class="plan-ticket__day">FRIDAY · 元旦</p>
+            <span class="plan-ticket__rule"></span>
+            <p class="plan-ticket__note">一张只写了开头的<br>元旦邀约。</p>
+            <p class="plan-ticket__mark">M</p>
+            <p class="plan-ticket__tiny">ADMIT TWO · ONE TABLE</p>
+          </aside>
+
+          <div class="plan-workspace">
+            <ol class="plan-progress" aria-label="回执填写进度">
+              <li data-progress="1"><span>01</span><b>几点见</b></li>
+              <li data-progress="2"><span>02</span><b>想玩什么</b></li>
+              <li data-progress="3"><span>03</span><b>想吃什么</b></li>
+              <li data-progress="4"><span>04</span><b>小心思</b></li>
+              <li data-progress="5"><span>05</span><b>看回执</b></li>
+            </ol>
+
+            <form class="plan-form" id="planForm" novalidate>
+              <fieldset class="plan-step" data-step="1">
+                <legend><span>01</span>几点见？</legend>
+                <p class="plan-step__hint">选一个你最舒服的时间。</p>
+                <div class="options options--times" data-option-group="times" data-input-name="time" data-input-type="radio"></div>
+              </fieldset>
+
+              <fieldset class="plan-step" data-step="2" hidden>
+                <legend><span>02</span>想一起做什么？</legend>
+                <p class="plan-step__hint">可以选 1–3 个；也可以选「你来定」。</p>
+                <div class="options options--two" data-option-group="activities" data-input-name="activities" data-input-type="checkbox"></div>
+              </fieldset>
+
+              <fieldset class="plan-step" data-step="3" hidden>
+                <legend><span>03</span>想吃什么？</legend>
+                <p class="plan-step__hint">可以选 1–3 个；选不出来，就让我来挑。</p>
+                <div class="options options--two" data-option-group="foods" data-input-name="foods" data-input-type="checkbox"></div>
+              </fieldset>
+
+              <fieldset class="plan-step" data-step="4" hidden>
+                <legend><span>04</span>最后，一点小心思</legend>
+                <p class="plan-step__hint">这些不选也没关系。</p>
+
+                <div class="plan-subfield">
+                  <p class="plan-subfield__label" id="extraLabel">吃完饭，最想做什么？</p>
+                  <div class="options options--three" data-option-group="extras" data-input-name="extra" data-input-type="radio" aria-labelledby="extraLabel"></div>
+                </div>
+
+                <div class="plan-subfield">
+                  <p class="plan-subfield__label" id="codeLabel">选一个接头暗号吧 <span>见面的时候，先说这句</span></p>
+                  <div class="options options--two options--codes" data-option-group="codes" data-input-name="code" data-input-type="radio" aria-labelledby="codeLabel"></div>
+                </div>
+
+                <div class="plan-subfield">
+                  <label class="plan-subfield__label" for="planNote">还有什么想让我知道的？ <span>可以不写</span></label>
+                  <textarea class="plan-note" id="planNote" name="note" rows="2" maxlength="240" placeholder="比如：哪家店太辣我不吃，或者……"></textarea>
+                </div>
+              </fieldset>
+
+              <section class="plan-step plan-review" data-step="5" hidden tabindex="-1" aria-labelledby="reviewTitle">
+                <p class="plan-step__legend"><span>05</span><span id="reviewTitle">这就是我们的元旦。</span></p>
+                <p class="plan-step__hint">如果哪里想改，点那一项的「改一下」。</p>
+                <div class="review-ticket" id="reviewSummary"></div>
+              </section>
+
+              <div class="plan-footer">
+                <p class="plan-error" id="planError" role="alert"></p>
+                <div class="plan-controls" id="planControls">
+                  <button class="btn btn--plain" id="planBack" type="button">← 上一步</button>
+                  <button class="btn btn--berry" id="planNext" type="button">下一步 <span aria-hidden="true">→</span></button>
+                  <button class="btn btn--berry" id="planSubmit" type="submit" hidden>把回执递给我 <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap receipt-wrap" id="receiptSent" hidden>
+        <article class="receipt-card" aria-labelledby="receiptTitle">
+          <div class="receipt-card__top">
+            <span>RECEIPT · JAN 01, 2027</span>
+            <span>NO. <span id="receiptNo">—</span></span>
+          </div>
+          <p class="receipt-card__kicker">一 封 已 送 达 的 回 执</p>
+          <h2 id="receiptTitle">收到了。</h2>
+          <p class="receipt-card__lead">你的回执已经送到我这里。<br>剩下的，交给我。</p>
+          <div class="receipt-card__rule"></div>
+          <dl class="receipt-card__summary" id="receiptSummary"></dl>
+          <div class="receipt-card__foot">
+            <span>mirabelle</span>
+            <span>元旦见。</span>
+          </div>
+        </article>
+        <p class="receipt-withdraw">如果还想临时改什么，直接告诉我一声就好。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>✦</span>
+    <span>for mirabelle · christmas 2026</span>
+    <a href="#top" aria-label="回到开头">回到开头 ↑</a>
+  </footer>
+
+  <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+  <noscript><p class="noscript-note">这封信里有一点小魔法，需要把 JavaScript 打开才能拆。</p></noscript>
+
+  <audio id="pageMusic" src="assets/my-love-mine-all-mine.mp3" loop preload="metadata" playsinline></audio>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

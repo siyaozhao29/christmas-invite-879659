@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1e7d2">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>回执簿 · 六扇小门</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="receipt.css">
+</head>
+<body>
+  <a class="skip-link" href="#adminMain">跳到回执列表</a>
+  <div class="admin-page">
+    <header class="admin-header">
+      <a class="admin-brand" href="./receipt.html" aria-label="回执簿首页">
+        <span class="admin-brand__glyph" aria-hidden="true">✦</span>
+        <span class="admin-brand__text">
+          <strong>回执簿</strong>
+          <small>RECEIPT BOOK</small>
+        </span>
+      </a>
+      <div class="admin-actions">
+        <span class="sync-state" id="syncState" data-state="idle">
+          <i aria-hidden="true"></i>
+          <span id="syncStateText">等待连接</span>
+        </span>
+        <button class="header-btn" id="refreshBtn" type="button" disabled>刷新</button>
+        <button class="header-btn" id="exportBtn" type="button" disabled>导出备份</button>
+      </div>
+    </header>
+
+    <main class="admin-main" id="adminMain">
+      <section class="locked-view" id="lockedView" hidden aria-labelledby="lockedTitle">
+        <span class="locked-view__star" aria-hidden="true">✦</span>
+        <p class="eyebrow eyebrow--center"><span>PRIVATE</span><span class="eyebrow-rule" aria-hidden="true"></span>ONLY FOR YOU</p>
+        <h1 id="lockedTitle">这页只给你看。</h1>
+        <p>请从你保存好的私密链接打开回执簿。<br>那把钥匙只在那条链接里，不在公开页面上。</p>
+      </section>
+
+      <div id="appView" hidden>
+        <header class="admin-hero">
+          <div class="admin-hero__copy">
+            <p class="eyebrow"><span>PRIVATE</span><span class="eyebrow-rule" aria-hidden="true"></span>RECEIPT BOOK · 2026</p>
+            <h1>你递回来的，<br><em>我都收到了。</em></h1>
+            <p class="admin-lede">mirabelle 对这次元旦邀请的回答。<br>新回执到达时，方糖会叫你。</p>
+          </div>
+          <div class="admin-hero__seal" aria-hidden="true">
+            <span>2027</span>
+            <strong>01·01</strong>
+            <small>JANUARY · FRIDAY</small>
+          </div>
+        </header>
+
+        <section class="summary-bar" aria-label="回执统计">
+          <div class="summary-item">
+            <span class="summary-label">全部回执</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="summary-item summary-item--accepted">
+            <span class="summary-label">可以，一起去</span>
+            <strong id="acceptedCount">0</strong>
+          </div>
+          <div class="summary-item summary-item--declined">
+            <span class="summary-label">认真说不去</span>
+            <strong id="declinedCount">0</strong>
+          </div>
+          <p class="summary-note" id="lastUpdated">还没有同步</p>
+        </section>
+
+        <div class="admin-state" id="adminState">
+          <p id="statusText" role="status">正在读取回执…</p>
+          <button class="text-button" id="retryBtn" type="button" hidden>再试一次 <span aria-hidden="true">→</span></button>
+        </div>
+
+        <section class="empty-state" id="emptyState" hidden>
+          <span class="empty-state__ornament" aria-hidden="true">✦</span>
+          <h2>还没有回执。</h2>
+          <p>礼物已经放在那儿了。<br>等 mirabelle 把她的回答递回来，这里就会有第一张。</p>
+          <small>这页每 30 秒轻轻看一次；有新回执，方糖也会通知你。</small>
+        </section>
+
+        <div class="receipt-list" id="receiptList" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <footer class="admin-foot">
+      <span>回执簿 · 只给写这封信的人</span>
+      <span>moon, a hole of light <i aria-hidden="true">✦</i> christmas 2026</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="receipt.js"></script>
+</body>
+</html>
