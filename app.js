@@ -4,6 +4,11 @@ import {
   VERSION,
   STORAGE_KEY,
   ALL_OPTION_GROUPS,
+  TIMES,
+  ACTIVITIES,
+  FOODS,
+  EXTRAS,
+  CODES,
   findOption,
   cleanList,
   encodeBase64Url,
@@ -15,12 +20,33 @@ import {
 const API_BASE = 'https://brewpage.app';
 const INBOX_TTL_DAYS = 30;
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HINT_DEFAULT = '点「可以」，下面的时间、想玩和想吃的都归你选。';
-const HINT_AFTER_DODGE = '它跑掉了。要是真的不想去，下面那句话可以直接告诉我。';
+const HINT_DEFAULT = '点「行，一起去！」，时间、玩什么、吃什么，全归你挑。点「这次先不了」……它的腿可能不太好使。';
+const HINT_AFTER_DODGE = '它跑了。要是真的不想去，下面那句“认真说不去”可以直接告诉我。';
 const DODGE_LINES = [
   HINT_AFTER_DODGE,
-  '它又躲开了。嗯……看来它是真的不想被按到。',
-  '它好像很执着。没关系的，下面那句认真说不去的话，我会好好听。',
+  '它又躲开了。看来这按钮是真的不想被按到。',
+  '它好像很执着。行吧，下面那句认真说不去的话，我会好好听。',
+];
+const TREE_POKE_LINES = [
+  '别戳了，花粉过敏。',
+  '再戳一下，我就把你偷偷许的愿望念出来。',
+  '轻点。这棵树身价不高，但很要面子。',
+  '它说：圣诞老人欠你的礼物，我先替他记着。',
+  '别急，灯管还没热完，饭票也还没点完。',
+  '你再戳，它就要给你表演一个当场装死。',
+];
+const TREE_MOODS = [
+  '它说：今天心情不错，适合答应一顿饭。',
+  '它说：小灯很精神，建议你也一样。',
+  '它说：有点想下班，但你的愿望还没来。',
+  '它说：刚被夸“有品位”，决定多亮一会儿。',
+];
+const DICE_STEP_HINTS = [
+  '',
+  '时间没想法？把锅甩给骰子。',
+  '想一起做什么，让骰子交个差。',
+  '吃什么，也可以不靠脑子。',
+  '最后一点心思，骰子替你垫个底。',
 ];
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -42,6 +68,8 @@ let flowBusy = false;
 let dodgeAttempts = 0;
 let savedDeclineText = '';
 let savedSubmitHtml = '';
+let treePokeIndex = 0;
+let treeMoodIndex = 0;
 
 function freshState() {
   return {
@@ -70,10 +98,15 @@ function cacheDom() {
   dom.doors = $('#doors');
   dom.doorButtons = $$('.door');
   dom.treeStage = $('#treeStage');
+  dom.treeVisual = $('#treeVisual');
+  dom.treeSparkles = $('#treeSparkles');
   dom.treeSets = $$('.tree-set');
   dom.treeStar = $('#treeStar');
   dom.treeCount = $('#treeCount');
   dom.treeProgressLabel = $('#treeProgressLabel');
+  dom.treePoke = $('#treePoke');
+  dom.treeMood = $('#treeMood');
+  dom.treeSassBubble = $('#treeSassBubble');
   dom.doorsDone = $('#doorsDone');
   dom.doorsDoneText = $('#doorsDoneText');
   dom.doorsDoneLink = $('#doorsDoneLink');
@@ -110,6 +143,9 @@ function cacheDom() {
   dom.planSubmit = $('#planSubmit');
   dom.planError = $('#planError');
   dom.planNote = $('#planNote');
+  dom.planToolbar = $('#planToolbar');
+  dom.diceBtn = $('#diceBtn');
+  dom.diceHint = $('#diceHint');
   dom.reviewSummary = $('#reviewSummary');
   dom.changeAnswer = $('#changeAnswer');
   dom.receiptSent = $('#receiptSent');
@@ -118,6 +154,7 @@ function cacheDom() {
   dom.liveRegion = $('#liveRegion');
   dom.snow = $('#snowCanvas');
   dom.heroDoor = $('#heroDoor');
+  dom.confettiLayer = $('#confettiLayer');
 }
 
 function clamp(value, min, max) {
@@ -330,6 +367,177 @@ function initSnow() {
 }
 
 /* --------------------------------------------------------------------------
+   tree: sparkles, sass, and small celebrations
+   -------------------------------------------------------------------------- */
+function initTreeSparkles() {
+  const canvas = dom.treeSparkles;
+  const context = canvas?.getContext('2d');
+  if (!canvas || !context || REDUCE) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let frame = 0;
+  let resizeFrame = 0;
+  const pointer = { x: 0, y: 0, active: false };
+
+  function makeParticle() {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.3 + 0.45,
+      phase: Math.random() * Math.PI * 2,
+      twinkle: Math.random() * 1.8 + 0.7,
+      drift: Math.random() * 0.8 + 0.25,
+      alpha: Math.random() * 0.48 + 0.2,
+      star: Math.random() < 0.24,
+      color: Math.random() < 0.28 ? '242, 213, 156' : '255, 247, 228',
+    };
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = window.innerWidth < 640 ? 34 : 62;
+    particles = Array.from({ length: count }, makeParticle);
+  }
+
+  function draw(timestamp) {
+    frame = 0;
+    context.clearRect(0, 0, width, height);
+    context.globalCompositeOperation = 'lighter';
+    const seconds = timestamp / 1000;
+    const boost = 0.6 + Math.min(6, state.opened.length) * 0.09;
+
+    for (const particle of particles) {
+      let x = particle.x + Math.sin(seconds * 0.36 * particle.twinkle + particle.phase) * particle.drift;
+      let y = particle.y + Math.cos(seconds * 0.27 * particle.twinkle + particle.phase) * particle.drift * 0.65;
+      if (pointer.active) {
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 62 && distance > 1) {
+          const push = (1 - distance / 62) * 12;
+          x += (dx / distance) * push;
+          y += (dy / distance) * push;
+        }
+      }
+      const shimmer = 0.5 + 0.5 * Math.sin(seconds * particle.twinkle + particle.phase);
+      const alpha = clamp(particle.alpha * (0.35 + 0.65 * shimmer) * boost, 0, 1);
+      context.fillStyle = `rgba(${particle.color}, ${alpha})`;
+      if (particle.star) {
+        const size = particle.r * 2.4;
+        context.beginPath();
+        context.moveTo(x - size, y);
+        context.lineTo(x, y - size);
+        context.lineTo(x + size, y);
+        context.lineTo(x, y + size);
+        context.closePath();
+        context.fill();
+      } else {
+        context.beginPath();
+        context.arc(x, y, particle.r, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    context.globalCompositeOperation = 'source-over';
+    frame = window.requestAnimationFrame(draw);
+  }
+
+  const handleResize = () => {
+    if (resizeFrame) return;
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      resize();
+    });
+  };
+
+  dom.treeVisual.addEventListener(
+    'pointermove',
+    (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = true;
+    },
+    { passive: true }
+  );
+  dom.treeVisual.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+  window.addEventListener('resize', handleResize);
+  if ('ResizeObserver' in window) new ResizeObserver(handleResize).observe(canvas);
+
+  resize();
+  frame = window.requestAnimationFrame(draw);
+}
+
+function updateTreeSass(text) {
+  dom.treeSassBubble.textContent = text;
+  dom.treeSassBubble.classList.remove('is-new');
+  void dom.treeSassBubble.offsetWidth;
+  dom.treeSassBubble.classList.add('is-new');
+}
+
+function shakeTree() {
+  if (REDUCE || !dom.treeVisual) return;
+  dom.treeVisual.classList.remove('is-shaken');
+  void dom.treeVisual.offsetWidth;
+  dom.treeVisual.classList.add('is-shaken');
+  window.setTimeout(() => dom.treeVisual.classList.remove('is-shaken'), 620);
+}
+
+function pokeTree() {
+  updateTreeSass(TREE_POKE_LINES[treePokeIndex % TREE_POKE_LINES.length]);
+  treePokeIndex += 1;
+  shakeTree();
+}
+
+function askTreeMood() {
+  let lines = TREE_MOODS;
+  if (state.wishDone) {
+    lines = ['它说：愿望已收，正在打包好运。', '它说：星星都亮了，今晚不营业了……除非你请它吃饭。'];
+  } else if (state.opened.length === 6) {
+    lines = ['它说：灯全亮了，树现在很膨胀。', '它说：六扇门都开了，你是不是该许愿了。'];
+  }
+  updateTreeSass(lines[treeMoodIndex % lines.length]);
+  treeMoodIndex += 1;
+  shakeTree();
+}
+
+function initTreeSass() {
+  dom.treePoke.addEventListener('click', pokeTree);
+  dom.treeMood.addEventListener('click', askTreeMood);
+  dom.treeVisual.addEventListener('click', pokeTree);
+}
+
+function celebrate(count = 46) {
+  if (REDUCE || !dom.confettiLayer) return;
+  const colors = ['#d4b373', '#f4dba6', '#a93845', '#47785a', '#f6eedb'];
+  for (let index = 0; index < count; index += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+    piece.style.setProperty('--w', `${Math.random() * 5 + 5}px`);
+    piece.style.setProperty('--h', `${Math.random() * 8 + 7}px`);
+    piece.style.setProperty('--round', Math.random() < 0.3 ? '50%' : '2px');
+    piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 430}px`);
+    piece.style.setProperty('--spin', `${Math.round((Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 720))}deg`);
+    piece.style.setProperty('--dur', `${2.2 + Math.random() * 1.5}s`);
+    piece.style.setProperty('--delay', `${Math.random() * 0.18}s`);
+    piece.style.left = `${43 + Math.random() * 14}%`;
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    dom.confettiLayer.append(piece);
+  }
+}
+
+/* --------------------------------------------------------------------------
    music
    -------------------------------------------------------------------------- */
 function setMusicUI(playing) {
@@ -422,19 +630,19 @@ function doorContent(number) {
 function setDoorsDoneCopy() {
   if (state.opened.length < 6) return;
   if (state.wishDone) {
-    dom.doorsDoneText.innerHTML = '门都开了，灯全亮了。<br>愿望也挂上去了，接下来，去拆最后一封信。';
+    dom.doorsDoneText.innerHTML = '六扇门，全拆了。愿望也挂好了。<br>最后一步：去看看那顿饭。';
     dom.doorsDoneLink.setAttribute('href', '#invite');
-    dom.doorsDoneLink.innerHTML = '去拆最后一封信 <span aria-hidden="true">↓</span>';
+    dom.doorsDoneLink.innerHTML = '去赴约（来都来了） <span aria-hidden="true">↓</span>';
   } else {
-    dom.doorsDoneText.innerHTML = '门都开了，树也亮了。<br>还差一个愿望，去把树顶的星星点上。';
+    dom.doorsDoneText.innerHTML = '六扇门，全拆了。<br>树还有个要求：去给它点个星。';
     dom.doorsDoneLink.setAttribute('href', '#wish');
-    dom.doorsDoneLink.innerHTML = '去写一个愿望 <span aria-hidden="true">↓</span>';
+    dom.doorsDoneLink.innerHTML = '去许个愿，让它消停 <span aria-hidden="true">↓</span>';
   }
 }
 
 function updateTreeUI() {
   dom.treeCount.textContent = String(state.opened.length);
-  dom.treeProgressLabel.textContent = state.opened.length === 6 ? '盏小灯都亮了' : '盏小灯亮着';
+  dom.treeProgressLabel.textContent = state.opened.length === 6 ? '盏小灯全亮了' : '盏小灯亮着';
   dom.treeStage.classList.toggle('is-all-lit', state.opened.length === 6);
   dom.treeStar.classList.toggle('is-lit', Boolean(state.wishDone));
   for (const set of dom.treeSets) {
@@ -502,7 +710,7 @@ function syncWishUI() {
 function commitWish() {
   const value = dom.wishInput.value.replace(/\r/g, '').trim();
   if (!value) {
-    dom.wishError.textContent = '还想听你的愿望呢。哪怕只写一句也可以。';
+    dom.wishError.textContent = '愿望空着？树可不接空单。';
     dom.wishInput.focus();
     return;
   }
@@ -513,7 +721,8 @@ function commitWish() {
   syncWishUI();
   updateTreeUI();
   setDoorsDoneCopy();
-  announce('愿望挂好了，星星亮了。');
+  announce('好，这单愿望树接下了。');
+  celebrate(38);
   window.requestAnimationFrame(() => {
     scrollToElement(dom.wishDone, 'center');
     dom.wishEdit?.focus({ preventScroll: true });
@@ -655,7 +864,8 @@ function acceptInvitation() {
   saveState();
   dom.inviteError.textContent = '';
   applyAnswerUI();
-  announce('好，那我们一起过元旦。接下来挑时间。');
+  celebrate(34);
+  announce('成交。接下来，时间、想玩和想吃的都归你点。');
   window.requestAnimationFrame(() => {
     scrollToElement(dom.inviteAccepted, 'center');
     window.setTimeout(() => dom.inviteAccepted.querySelector('a')?.focus({ preventScroll: true }), 450);
@@ -678,7 +888,7 @@ function openDeclineDialog() {
   if (typeof dom.declineDialog.showModal === 'function') {
     dom.declineDialog.showModal();
     window.setTimeout(() => dom.declineDialogCancel.focus({ preventScroll: true }), 30);
-  } else if (window.confirm('真的这次先不来吗？')) {
+  } else if (window.confirm('确定这次不吃了吗？')) {
     void sendDeclinedReceipt();
   }
 }
@@ -763,6 +973,76 @@ function collectPlanSelections() {
   state.note = dom.planNote.value.slice(0, 240);
 }
 
+function pickRandom(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function setSingleChoice(name, key) {
+  for (const input of $$(`input[name="${name}"]`, dom.planForm)) input.checked = input.value === key;
+}
+
+function setManyChoices(name, keys) {
+  const chosen = new Set(keys);
+  for (const input of $$(`input[name="${name}"]`, dom.planForm)) input.checked = chosen.has(input.value);
+}
+
+function updatePlanToolbarUI(message = '') {
+  const visible = state.step >= 1 && state.step <= 4;
+  dom.planToolbar.hidden = !visible;
+  if (!visible) return;
+  dom.diceHint.textContent = message || DICE_STEP_HINTS[state.step];
+}
+
+function rollDice() {
+  if (state.step < 1 || state.step > 4) return;
+  let message = '';
+
+  if (state.step === 1) {
+    const pick = pickRandom(TIMES);
+    setSingleChoice('time', pick.key);
+    message = `骰子拍板：${pick.display}。${pick.note}。`;
+  } else if (state.step === 2) {
+    if (Math.random() < 0.12) {
+      setSingleChoice('activities', 'trust');
+      message = '骰子说：行程它懒得排，你来定。';
+    } else {
+      const candidates = ACTIVITIES.filter((item) => !item.exclusive);
+      const count = Math.random() < 0.28 ? 3 : Math.random() < 0.65 ? 2 : 1;
+      const picks = [...candidates].sort(() => Math.random() - 0.5).slice(0, count);
+      setManyChoices('activities', picks.map((item) => item.key));
+      message = `骰子说：${picks.map((item) => item.label).join('、')}。不许反悔……反悔也行。`;
+    }
+  } else if (state.step === 3) {
+    if (Math.random() < 0.12) {
+      setSingleChoice('foods', 'trust');
+      message = '骰子说：它认识的店比你还少，这题交给我。';
+    } else {
+      const candidates = FOODS.filter((item) => !item.exclusive);
+      const count = Math.random() < 0.3 ? 3 : Math.random() < 0.64 ? 2 : 1;
+      const picks = [...candidates].sort(() => Math.random() - 0.5).slice(0, count);
+      setManyChoices('foods', picks.map((item) => item.key));
+      message = `骰子今天想吃：${picks.map((item) => item.label).join('、')}。`;
+    }
+  } else {
+    const extra = pickRandom(EXTRAS);
+    const code = pickRandom(CODES);
+    setSingleChoice('extra', extra.key);
+    setSingleChoice('code', code.key);
+    message = `骰子补一句：吃完「${extra.label}」，接头暗号就用「${code.label}」。`;
+  }
+
+  collectPlanSelections();
+  syncOptionLabels();
+  saveState();
+  updatePlanToolbarUI(message);
+  dom.planError.textContent = '';
+  dom.diceBtn.classList.remove('is-rolling');
+  void dom.diceBtn.offsetWidth;
+  dom.diceBtn.classList.add('is-rolling');
+  window.setTimeout(() => dom.diceBtn.classList.remove('is-rolling'), 560);
+  announce(message);
+}
+
 function handlePlanChange(event) {
   const input = event.target;
   if (!(input instanceof HTMLInputElement)) return;
@@ -828,6 +1108,7 @@ function setStep(step, { save = true, scroll = true } = {}) {
   dom.planBack.hidden = state.step === 1;
   dom.planNext.hidden = state.step === 5;
   dom.planSubmit.hidden = state.step !== 5;
+  updatePlanToolbarUI();
   dom.planNext.innerHTML =
     state.step === 4 ? '看一遍回执 <span aria-hidden="true">→</span>' : '下一步 <span aria-hidden="true">→</span>';
   if (state.step === 5) renderReview();
@@ -1206,6 +1487,7 @@ function bindEvents() {
   });
 
   dom.planForm.addEventListener('change', handlePlanChange);
+  dom.diceBtn.addEventListener('click', rollDice);
   dom.planNote.addEventListener('input', () => {
     state.note = dom.planNote.value.slice(0, 240);
     saveState();
@@ -1255,6 +1537,8 @@ function init() {
 
   initReveal();
   initSnow();
+  initTreeSparkles();
+  initTreeSass();
   initHeaderTheme();
   initMusic();
   bindEvents();

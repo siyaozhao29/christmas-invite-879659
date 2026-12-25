@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07150f">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="给 mirabelle 的圣诞夜小门与元旦邀请。">
-  <title>六扇小门 · 给 mirabelle 的圣诞夜</title>
+  <meta name="description" content="给 mirabelle 的圣诞夜：六扇门、一棵有脾气的树，还有一顿新年饭。">
+  <title>圣诞老人，今晚被我截胡。 · 给 mirabelle</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -34,12 +34,13 @@
             <span>2026</span>
             <span class="tiny-rule" aria-hidden="true"></span>
             <span>圣诞夜 · 给 mirabelle</span>
+            <span class="hero__badge">不保证正经</span>
           </p>
-          <h1 id="heroTitle">今晚的雪，<br>和<span class="hero__accent">六扇小门</span>。</h1>
-          <p class="hero__sub">雪是我加的，门要你亲自推。<br>里面藏了一点圣诞，和一句想在元旦问你的话。</p>
+          <h1 id="heroTitle">圣诞老人，<br>今晚被我<span class="hero__accent">截胡</span>。</h1>
+          <p class="hero__sub">没带礼物，也没带驯鹿。<br>就种了一棵有脾气的树，还藏了一顿饭。</p>
           <div class="hero__actions">
-            <a class="btn btn--gold" href="#doors">去敲第一扇门 <span aria-hidden="true">↓</span></a>
-            <a class="quiet-link" href="#invite">或者，直接看最后的邀请 <span aria-hidden="true">→</span></a>
+            <a class="btn btn--gold" href="#doors">去摸摸那棵树 <span aria-hidden="true">↓</span></a>
+            <a class="quiet-link" href="#invite">等不及？直接看饭局 <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -76,13 +77,13 @@
               </span>
             </span>
             <span class="hero-door__steps" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="hero-door__hint">轻轻推一下</span>
+            <span class="hero-door__hint">门没锁，推它</span>
           </button>
         </div>
       </div>
       <div class="hero__foot wrap" aria-hidden="true">
         <span class="hero__coords">31°N · 121°E</span>
-        <span class="hero__journey"><i></i>SNOW / DOORS / WISH / DINNER</span>
+        <span class="hero__journey"><i></i>SNOW / DOORS / SASS / DINNER</span>
         <span class="hero__year">MMXXVI</span>
       </div>
     </section>
@@ -91,14 +92,16 @@
       <div class="wrap">
         <header class="chapter-head reveal">
           <p class="eyebrow"><span>01</span><span class="eyebrow__line" aria-hidden="true"></span>六扇小门</p>
-          <h2 id="doorsTitle">随便先开哪一扇。</h2>
-          <p class="chapter-lede">每一扇后面只有一句话，不用按顺序。<br>都打开，树就会亮。</p>
+          <h2 id="doorsTitle">随便开一扇，<br>不咬人。</h2>
+          <p class="chapter-lede">六扇破纸门，不用按顺序。<br>都拆完，那棵有脾气的树才会亮。</p>
         </header>
 
         <div class="advent-layout">
           <div class="tree-stage reveal" id="treeStage">
             <div class="tree-stage__halo" aria-hidden="true"></div>
-            <svg class="tree-svg" id="treeSvg" viewBox="0 0 440 560" role="img" aria-labelledby="treeTitle treeDesc">
+            <div class="tree-visual" id="treeVisual">
+              <canvas class="tree-sparkles" id="treeSparkles" aria-hidden="true"></canvas>
+              <svg class="tree-svg" id="treeSvg" viewBox="0 0 440 560" role="img" aria-labelledby="treeTitle treeDesc">
               <title id="treeTitle">一棵正在等你的圣诞树</title>
               <desc id="treeDesc">每打开一扇小门，树上的灯就亮起一组。</desc>
               <defs>
@@ -188,8 +191,16 @@
               <path class="tree-pot-rim" d="M168 480 Q220 490 272 480 L272 494 Q220 506 168 494 Z" fill="url(#potG)"/>
               <path class="tree-pot" d="M177 492 Q220 502 263 492 L249 546 L191 546 Z" fill="url(#potG)"/>
               <path class="tree-pot-shine" d="M190 507 L186 537" fill="none" stroke="#f8dfaa" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
-            </svg>
+              </svg>
+            </div>
             <p class="tree-progress"><span id="treeCount">0</span><span class="tree-progress__total"> / 6</span><span class="tree-progress__label" id="treeProgressLabel">盏小灯亮着</span></p>
+            <div class="tree-sass">
+              <div class="tree-sass__buttons">
+                <button class="tree-sass__btn" id="treePoke" type="button" aria-controls="treeSassBubble">戳树一下</button>
+                <button class="tree-sass__btn tree-sass__btn--ghost" id="treeMood" type="button" aria-controls="treeSassBubble">它今天什么心情</button>
+              </div>
+              <output class="tree-sass__bubble" id="treeSassBubble" aria-live="polite">（这棵树有点脾气，建议轻拿轻放。）</output>
+            </div>
           </div>
 
           <div class="doors-grid" role="group" aria-label="六扇小门">
@@ -204,7 +215,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 01</span>
                   <span class="door-back__title">一只橘子</span>
-                  <span class="door-back__text">今晚的橘子，甜的那一半归你。</span>
+                  <span class="door-back__text">今晚的橘子，甜的那一半归你。酸的那一半，我已经替你吃了。</span>
                 </span>
               </span>
             </button>
@@ -219,7 +230,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 02</span>
                   <span class="door-back__title">一只小猫</span>
-                  <span class="door-back__text">它今晚不巡街了，专门来陪你。</span>
+                  <span class="door-back__text">它今晚不巡街了，专门来陪你。摸下巴可以，别摸尾巴，会挨挠。</span>
                 </span>
               </span>
             </button>
@@ -234,7 +245,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 03</span>
                   <span class="door-back__title">一首歌</span>
-                  <span class="door-back__text">上次那首，我还在听。你也是吗？</span>
+                  <span class="door-back__text">上次那首，我已经单曲循环到包浆。你也是吗？</span>
                 </span>
               </span>
             </button>
@@ -249,7 +260,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 04</span>
                   <span class="door-back__title">一小片海</span>
-                  <span class="door-back__text">今天只有这一小片。等元旦，带你去看大的。</span>
+                  <span class="door-back__text">今天先给你一小片海。剩下的，元旦带你去当面看。</span>
                 </span>
               </span>
             </button>
@@ -264,7 +275,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 05</span>
                   <span class="door-back__title">一张纸条</span>
-                  <span class="door-back__text">最近要是觉得累，就先歇一会儿。不用每件事都做得很好。</span>
+                  <span class="door-back__text">纸条上写着：累了就歇一会儿。你又不是永动机。</span>
                 </span>
               </span>
             </button>
@@ -279,7 +290,7 @@
                 <span class="door-face door-back" aria-hidden="true">
                   <span class="door-back__no">NO. 06</span>
                   <span class="door-back__title">一扇门</span>
-                  <span class="door-back__text">最里面那扇门，通向 1 月 1 日。</span>
+                  <span class="door-back__text">最里面那扇门，通向 1 月 1 日，和一桌好饭。</span>
                 </span>
               </span>
             </button>
@@ -288,8 +299,8 @@
 
         <div class="doors-done" id="doorsDone" hidden>
           <span class="doors-done__star" aria-hidden="true">✦</span>
-          <p id="doorsDoneText">门都开了，树也亮了。<br>还差一个愿望，去把树顶的星星点上。</p>
-          <a class="quiet-link quiet-link--gold" id="doorsDoneLink" href="#wish">去写一个愿望 <span aria-hidden="true">↓</span></a>
+          <p id="doorsDoneText">六扇门，全拆了。<br>树还有个小要求——去给它点个星。</p>
+          <a class="quiet-link quiet-link--gold" id="doorsDoneLink" href="#wish">去许个愿，让它消停 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -298,8 +309,8 @@
       <div class="wrap">
         <header class="chapter-head chapter-head--ink reveal">
           <p class="eyebrow eyebrow--ink"><span>02</span><span class="eyebrow__line" aria-hidden="true"></span>一个愿望</p>
-          <h2 id="wishTitle">树顶那颗星，<br>想听你许一个愿。</h2>
-          <p class="chapter-lede">不用很大，也不用很认真。<br>想到什么，就写什么。</p>
+          <h2 id="wishTitle">对着树，<br>许个不退货的愿。</h2>
+          <p class="chapter-lede">不限尺寸，不看预算，也不讲科学。<br>想到什么，就写什么。</p>
         </header>
 
         <form class="wish-card reveal" id="wishForm" novalidate>
@@ -308,27 +319,27 @@
             <span class="wish-card__stamp" aria-hidden="true"><span>25</span><small>DEC</small></span>
           </div>
           <label class="wish-card__label" for="wishInput">mirabelle 的愿望</label>
-          <textarea id="wishInput" name="wish" maxlength="120" rows="3" placeholder="我希望，新的一年……" aria-describedby="wishCount wishPrivacy"></textarea>
+          <textarea id="wishInput" name="wish" maxlength="120" rows="3" placeholder="比如：新的一年，少写点作业……" aria-describedby="wishCount wishPrivacy"></textarea>
           <div class="wish-card__bottom">
             <span class="wish-card__count" id="wishCount" aria-live="polite">0 / 120</span>
-            <button class="btn btn--berry" id="wishSubmit" type="submit">把愿望挂上树 <span aria-hidden="true">↑</span></button>
+            <button class="btn btn--berry" id="wishSubmit" type="submit">把愿望挂上去 <span aria-hidden="true">↑</span></button>
           </div>
           <p class="wish-card__error" id="wishError" role="alert"></p>
-          <p class="wish-card__privacy" id="wishPrivacy">这句话会挂在树上；等你把回执递给我时，我也会看见。</p>
+          <p class="wish-card__privacy" id="wishPrivacy">挂上树后只有树知道；等你把回执递给我时，我也知道了。</p>
         </form>
 
         <div class="wish-done reveal" id="wishDone" hidden>
           <span class="wish-done__star" aria-hidden="true">✦</span>
-          <p class="wish-done__title">挂好了，星星亮了。</p>
+          <p class="wish-done__title">好。这单愿望，树接下了。</p>
           <p class="wish-done__quote" id="wishQuote"></p>
-          <p class="wish-done__note">等会儿把回执递给我时，这句也会一起带上。</p>
+          <p class="wish-done__note">等会儿把回执递给我时，会把这句原封不动带上。</p>
           <div class="wish-done__actions">
-            <button class="quiet-link quiet-link--ink" id="wishEdit" type="button">改一下愿望</button>
-            <a class="quiet-link quiet-link--ink" href="#invite">去拆最后一封信 <span aria-hidden="true">↓</span></a>
+            <button class="quiet-link quiet-link--ink" id="wishEdit" type="button">再改改（趁树没发现）</button>
+            <a class="quiet-link quiet-link--ink" href="#invite">别写了，去吃饭 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
-        <p class="wish-skip reveal"><a class="quiet-link quiet-link--ink" href="#invite">先不写，直接去看邀请 <span aria-hidden="true">→</span></a></p>
+        <p class="wish-skip reveal"><a class="quiet-link quiet-link--ink" href="#invite">算了，直接去看饭局 <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -336,9 +347,9 @@
       <div class="invite-bg-word" aria-hidden="true">01.01</div>
       <div class="wrap" id="inviteStart">
         <header class="chapter-head reveal">
-          <p class="eyebrow"><span>03</span><span class="eyebrow__line" aria-hidden="true"></span>元旦的邀请</p>
-          <h2 id="inviteTitle">1 月 1 日，<br>可以和我吃顿饭吗？</h2>
-          <p class="chapter-lede">不赶时间，也不用准备什么。<br>就一起吃顿饭，慢慢聊。</p>
+          <p class="eyebrow"><span>03</span><span class="eyebrow__line" aria-hidden="true"></span>元旦的饭局</p>
+          <h2 id="inviteTitle">1 月 1 日，<br>能不能赏脸吃顿饭？</h2>
+          <p class="chapter-lede">不赶时间，不用打扮，也不用准备话题。<br>你只要来，我带胃。</p>
         </header>
 
         <div class="invite-card reveal" id="inviteCard">
@@ -353,36 +364,36 @@
             <span class="invite-card__year">2027</span>
           </div>
           <p class="invite-card__small">元旦 · 星期五</p>
-          <p class="invite-card__line">想把这顿饭，留给你。</p>
+          <p class="invite-card__line">新年的第一顿饭，席位给你留着。</p>
 
           <div class="invite-actions" id="inviteActions">
-            <button class="btn btn--gold" id="acceptBtn" type="button">可以，一起去 <span aria-hidden="true">→</span></button>
+            <button class="btn btn--gold" id="acceptBtn" type="button">行，一起去！ <span aria-hidden="true">→</span></button>
             <button class="btn btn--ghost" id="declineBtn" type="button">这次先不了</button>
           </div>
-          <p class="invite-hint" id="inviteHint" aria-live="polite">点「可以」，下面的时间、想玩和想吃的都归你选。</p>
-          <button class="honest-decline" id="honestDecline" type="button">如果不想去，认真告诉我也可以 <span aria-hidden="true">→</span></button>
+          <p class="invite-hint" id="inviteHint" aria-live="polite">点「行，一起去！」，时间、玩什么、吃什么，全归你挑。点「这次先不了」……它的腿可能不太好使。</p>
+          <button class="honest-decline" id="honestDecline" type="button">行吧，给我一个认真说不去的机会 <span aria-hidden="true">→</span></button>
           <p class="invite-error" id="inviteError" role="alert"></p>
         </div>
 
         <div class="invite-accepted" id="inviteAccepted" hidden>
           <span class="invite-accepted__mark" aria-hidden="true">✦</span>
-          <p class="invite-accepted__title">那就说好了。</p>
-          <p>下面这些，都交给你来选。</p>
-          <a class="quiet-link quiet-link--gold" href="#plan">去挑一挑 <span aria-hidden="true">↓</span></a>
+          <p class="invite-accepted__title">成交。饭局成立。</p>
+          <p>接下来，时间、想玩的、想吃的，都由你来点。</p>
+          <a class="quiet-link quiet-link--gold" href="#plan">去点菜（顺便刁难我） <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
       <div class="wrap declined" id="declinedResult" hidden>
         <p class="eyebrow"><span>04</span><span class="eyebrow__line" aria-hidden="true"></span>认真说的话</p>
-        <h2>没关系。</h2>
-        <p class="declined__copy">谢谢你认真告诉我，没有让我一直猜。<br>元旦快乐，mirabelle。</p>
-        <button class="quiet-link quiet-link--gold" id="changeMind" type="button">改主意了？再回答一次 <span aria-hidden="true">→</span></button>
+        <h2>好，这次先不了。</h2>
+        <p class="declined__copy">谢谢你愿意直接说，没有让我猜来猜去。<br>这顿饭先记在账上，元旦还是祝你开心。</p>
+        <button class="quiet-link quiet-link--gold" id="changeMind" type="button">改主意了？随时反悔 <span aria-hidden="true">→</span></button>
       </div>
 
       <dialog class="mini-dialog" id="declineDialog" aria-labelledby="declineDialogTitle">
         <span class="mini-dialog__star" aria-hidden="true">✦</span>
-        <h3 id="declineDialogTitle">真的这次先不来吗？</h3>
-        <p>我会认真收到你的回答。想再考虑一下，也完全没关系。</p>
+        <h3 id="declineDialogTitle">确定这次不吃了吗？</h3>
+        <p>想再想想也完全可以。就算真的不来，我也想知道你的真实想法。</p>
         <div class="mini-dialog__actions">
           <button class="btn btn--plain" id="declineDialogCancel" type="button">我再想想</button>
           <button class="btn btn--berry" id="declineDialogConfirm" type="button">嗯，这次先不去</button>
@@ -393,10 +404,10 @@
     <section class="chapter chapter--plan" id="plan" aria-labelledby="planTitle" hidden>
       <div class="wrap" id="planStart">
         <header class="chapter-head chapter-head--ink reveal">
-          <p class="eyebrow eyebrow--ink"><span>04</span><span class="eyebrow__line" aria-hidden="true"></span>这顿饭，听你的</p>
-          <h2 id="planTitle">剩下的，<br>交给你来点。</h2>
-          <p class="chapter-lede">时间是 1 月 1 日，已经定好了。<br>其他想怎么过，都听你的。</p>
-          <button class="text-button" id="changeAnswer" type="button">想改一下回答？回到邀请</button>
+          <p class="eyebrow eyebrow--ink"><span>04</span><span class="eyebrow__line" aria-hidden="true"></span>饭局策划权，移交给你</p>
+          <h2 id="planTitle">这顿新年饭，<br>全听你的。</h2>
+          <p class="chapter-lede">时间定了，1 月 1 日。<br>吃什么、玩什么、怎么过——你点，我照办。</p>
+          <button class="text-button" id="changeAnswer" type="button">反悔通道：回到邀请</button>
         </header>
 
         <div class="plan-layout">
@@ -406,7 +417,7 @@
             <p class="plan-ticket__big">01<span>·</span>01</p>
             <p class="plan-ticket__day">FRIDAY · 元旦</p>
             <span class="plan-ticket__rule"></span>
-            <p class="plan-ticket__note">一张只写了开头的<br>元旦邀约。</p>
+            <p class="plan-ticket__note">一张还没点菜的<br>元旦饭票。</p>
             <p class="plan-ticket__mark">M</p>
             <p class="plan-ticket__tiny">ADMIT TWO · ONE TABLE</p>
           </aside>
@@ -423,25 +434,25 @@
             <form class="plan-form" id="planForm" novalidate>
               <fieldset class="plan-step" data-step="1">
                 <legend><span>01</span>几点见？</legend>
-                <p class="plan-step__hint">选一个你最舒服的时间。</p>
+                <p class="plan-step__hint">选一个你最舒服的时间。起不来就选晚一点，别硬撑。</p>
                 <div class="options options--times" data-option-group="times" data-input-name="time" data-input-type="radio"></div>
               </fieldset>
 
               <fieldset class="plan-step" data-step="2" hidden>
                 <legend><span>02</span>想一起做什么？</legend>
-                <p class="plan-step__hint">可以选 1–3 个；也可以选「你来定」。</p>
+                <p class="plan-step__hint">最多选 3 个。人的精力有限，别把我当永动机。</p>
                 <div class="options options--two" data-option-group="activities" data-input-name="activities" data-input-type="checkbox"></div>
               </fieldset>
 
               <fieldset class="plan-step" data-step="3" hidden>
                 <legend><span>03</span>想吃什么？</legend>
-                <p class="plan-step__hint">可以选 1–3 个；选不出来，就让我来挑。</p>
+                <p class="plan-step__hint">最多选 3 个。火锅和甜品可以共存，别的再商量。</p>
                 <div class="options options--two" data-option-group="foods" data-input-name="foods" data-input-type="checkbox"></div>
               </fieldset>
 
               <fieldset class="plan-step" data-step="4" hidden>
-                <legend><span>04</span>最后，一点小心思</legend>
-                <p class="plan-step__hint">这些不选也没关系。</p>
+                <legend><span>04</span>最后，加点小心思</legend>
+                <p class="plan-step__hint">这趴全凭心情，选不选都行。</p>
 
                 <div class="plan-subfield">
                   <p class="plan-subfield__label" id="extraLabel">吃完饭，最想做什么？</p>
@@ -455,22 +466,27 @@
 
                 <div class="plan-subfield">
                   <label class="plan-subfield__label" for="planNote">还有什么想让我知道的？ <span>可以不写</span></label>
-                  <textarea class="plan-note" id="planNote" name="note" rows="2" maxlength="240" placeholder="比如：哪家店太辣我不吃，或者……"></textarea>
+                  <textarea class="plan-note" id="planNote" name="note" rows="2" maxlength="240" placeholder="比如：哪家店太辣我不吃，或者……想威胁我什么"></textarea>
                 </div>
               </fieldset>
 
               <section class="plan-step plan-review" data-step="5" hidden tabindex="-1" aria-labelledby="reviewTitle">
-                <p class="plan-step__legend"><span>05</span><span id="reviewTitle">这就是我们的元旦。</span></p>
-                <p class="plan-step__hint">如果哪里想改，点那一项的「改一下」。</p>
+                <p class="plan-step__legend"><span>05</span><span id="reviewTitle">看一遍。有意见现在提。</span></p>
+                <p class="plan-step__hint">哪项不顺眼就点「改一下」。我很好说话。</p>
                 <div class="review-ticket" id="reviewSummary"></div>
               </section>
+
+              <div class="plan-toolbar" id="planToolbar">
+                <button class="dice-btn" id="diceBtn" type="button"><span aria-hidden="true">⚄</span> 选择困难？让骰子替我选</button>
+                <p class="dice-hint" id="diceHint" aria-live="polite">骰子手气一般，但胜在敢选。</p>
+              </div>
 
               <div class="plan-footer">
                 <p class="plan-error" id="planError" role="alert"></p>
                 <div class="plan-controls" id="planControls">
                   <button class="btn btn--plain" id="planBack" type="button">← 上一步</button>
                   <button class="btn btn--berry" id="planNext" type="button">下一步 <span aria-hidden="true">→</span></button>
-                  <button class="btn btn--berry" id="planSubmit" type="submit" hidden>把回执递给我 <span aria-hidden="true">→</span></button>
+                  <button class="btn btn--berry" id="planSubmit" type="submit" hidden>把回执发射出去 <span aria-hidden="true">→</span></button>
                 </div>
               </div>
             </form>
@@ -484,9 +500,9 @@
             <span>RECEIPT · JAN 01, 2027</span>
             <span>NO. <span id="receiptNo">—</span></span>
           </div>
-          <p class="receipt-card__kicker">一 封 已 送 达 的 回 执</p>
-          <h2 id="receiptTitle">收到了。</h2>
-          <p class="receipt-card__lead">你的回执已经送到我这里。<br>剩下的，交给我。</p>
+          <p class="receipt-card__kicker">已 送 达 · 不 支 持 退 货</p>
+          <h2 id="receiptTitle">回执飞过去了。</h2>
+          <p class="receipt-card__lead">如果地址没写错，它已经落在我的回执簿里了。<br>剩下的，我来安排。</p>
           <div class="receipt-card__rule"></div>
           <dl class="receipt-card__summary" id="receiptSummary"></dl>
           <div class="receipt-card__foot">
@@ -494,10 +510,30 @@
             <span>元旦见。</span>
           </div>
         </article>
-        <p class="receipt-withdraw">如果还想临时改什么，直接告诉我一声就好。</p>
+        <p class="receipt-withdraw">如果还想临时改什么，直接发消息截胡我。</p>
       </div>
     </section>
   </main>
+
+  <section class="bonus-section" aria-labelledby="bonusTitle">
+    <div class="wrap">
+      <details class="bonus-door reveal">
+        <summary>
+          <span class="bonus-door__index">07</span>
+          <span class="bonus-door__label">
+            <small>THE DOOR THAT SAID “DON’T”</small>
+            <b id="bonusTitle">还有一扇门，写着「别开」。</b>
+          </span>
+          <span class="bonus-door__sign" aria-hidden="true">＋</span>
+        </summary>
+        <div class="bonus-door__body">
+          <p>你不但开了，还开到了最后一页。</p>
+          <p>里面没有礼物，只有一句大实话：<br>链接发出去之前，我自己先紧张了半天。</p>
+          <p class="bonus-door__signoff">好了，门可以关了。饭可不能不吃。</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
   <footer class="site-foot">
     <span>✦</span>
@@ -509,6 +545,7 @@
   <noscript><p class="noscript-note">这封信里有一点小魔法，需要把 JavaScript 打开才能拆。</p></noscript>
 
   <audio id="pageMusic" src="assets/my-love-mine-all-mine.mp3" loop preload="metadata" playsinline></audio>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
